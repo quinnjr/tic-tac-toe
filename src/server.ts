@@ -96,7 +96,7 @@ function isBoardFull(board: (string | null)[]): boolean {
 
 // Set up game mode endpoint
 app.post('/api/game/mode', (req, res) => {
-  const { mode } = req.body;
+  const { mode } = req.body ?? {};
   if (mode === 'human-vs-human' || mode === 'human-vs-ai' || mode === 'ai-vs-ai') {
     gameState.gameMode = mode;
     // Reset game when changing mode
@@ -141,7 +141,7 @@ function determineGameMode(playerXControl: 'human' | 'ai', playerOControl: 'huma
 
 // Switch player control (human <-> AI)
 app.post('/api/game/switch-control', (req, res) => {
-  const { player, control } = req.body;
+  const { player, control } = req.body ?? {};
 
   if ((player !== 'X' && player !== 'O') || (control !== 'human' && control !== 'ai')) {
     return res.status(400).json({ error: 'Invalid player or control type' });
@@ -161,7 +161,7 @@ app.post('/api/game/switch-control', (req, res) => {
 
 // Set AI algorithm for a player
 app.post('/api/game/set-algorithm', (req, res) => {
-  const { player, algorithm } = req.body;
+  const { player, algorithm } = req.body ?? {};
 
   if ((player !== 'X' && player !== 'O') || (algorithm !== 'minimax' && algorithm !== 'alpha-beta')) {
     return res.status(400).json({ error: 'Invalid player or algorithm' });
@@ -216,7 +216,7 @@ app.get('/api/game/state', (req, res) => {
 
 // Make a move
 app.post('/api/game/move', (req, res) => {
-  const { position } = req.body;
+  const { position } = req.body ?? {};
 
   if (typeof position !== 'number' || position < 0 || position > 8) {
     return res.status(400).json({ error: 'Invalid position' });
@@ -369,7 +369,7 @@ app.use(
  * Handle all other requests by rendering the Angular application.
  * Skip API routes as they're handled above.
  */
-app.use('*', (req, res, next) => {
+app.use((req, res, next) => {
   // Skip API routes
   if (req.originalUrl.startsWith('/api/')) {
     return next();
@@ -389,7 +389,11 @@ app.use('*', (req, res, next) => {
  */
 if (isMainModule(import.meta.url)) {
   const port = process.env['PORT'] || 4000;
-  app.listen(port, () => {
+  app.listen(port, (error) => {
+    if (error) {
+      throw error;
+    }
+
     console.log(`Node Express server listening on http://localhost:${port}`);
   });
 }
