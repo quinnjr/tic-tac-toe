@@ -35,8 +35,8 @@ describe('MoveTimerComponent', () => {
 
     fixture = TestBed.createComponent(MoveTimerComponent);
     component = fixture.componentInstance;
-    component.timerState = mockTimerState;
-    component.gameState = mockGameState;
+    component.timerState = structuredClone(mockTimerState);
+    component.gameState = structuredClone(mockGameState);
     fixture.detectChanges();
   });
 

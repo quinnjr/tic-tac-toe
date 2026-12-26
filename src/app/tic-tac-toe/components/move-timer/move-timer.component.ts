@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TimerState } from '../../../timer.service';
 import { GameState } from '../../../game.service';
@@ -6,6 +6,7 @@ import { GameState } from '../../../game.service';
 @Component({
   selector: 'app-move-timer',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './move-timer.component.html',
   styleUrl: './move-timer.component.scss'

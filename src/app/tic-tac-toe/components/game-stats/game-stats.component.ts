@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameState } from '../../../game.service';
 
 @Component({
   selector: 'app-game-stats',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './game-stats.component.html',
   styleUrl: './game-stats.component.scss'

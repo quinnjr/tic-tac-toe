@@ -1,10 +1,11 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AlgorithmComparison } from '../../../game.service';
 
 @Component({
   selector: 'app-algorithm-comparison',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './algorithm-comparison.component.html',
   styleUrl: './algorithm-comparison.component.scss'

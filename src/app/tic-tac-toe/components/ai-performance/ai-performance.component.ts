@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameState } from '../../../game.service';
 
@@ -13,6 +13,7 @@ export interface AIPerformance {
 @Component({
   selector: 'app-ai-performance',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './ai-performance.component.html',
   styleUrl: './ai-performance.component.scss'

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameState } from '../../../game.service';
 
@@ -11,6 +11,7 @@ export interface MoveRecord {
 @Component({
   selector: 'app-move-history',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './move-history.component.html',
   styleUrl: './move-history.component.scss'

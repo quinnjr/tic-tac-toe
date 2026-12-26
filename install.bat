@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo ========================================
-echo Node.js 20 Installer for Windows
+echo Node.js 24 Installer for Windows
 echo ========================================
 echo.
 
@@ -16,7 +16,7 @@ if %errorLevel% neq 0 (
 )
 
 :: Set variables
-set NODEJS_VERSION=20.18.0
+set NODEJS_VERSION=24.15.0
 set DOWNLOAD_URL=https://nodejs.org/dist/v%NODEJS_VERSION%/node-v%NODEJS_VERSION%-x64.msi
 set TEMP_DIR=%TEMP%\nodejs_installer
 set MSI_FILE=%TEMP_DIR%\nodejs-installer.msi
