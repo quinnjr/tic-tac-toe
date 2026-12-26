@@ -34,8 +34,8 @@ describe('AIPerformanceComponent', () => {
 
     fixture = TestBed.createComponent(AIPerformanceComponent);
     component = fixture.componentInstance;
-    component.gameState = mockGameState;
-    component.aiPerformance = mockAIPerformance;
+    component.gameState = structuredClone(mockGameState);
+    component.aiPerformance = structuredClone(mockAIPerformance);
     fixture.detectChanges();
   });
 

@@ -26,7 +26,7 @@ describe('PlayerControlsComponent', () => {
 
     fixture = TestBed.createComponent(PlayerControlsComponent);
     component = fixture.componentInstance;
-    component.gameState = mockGameState;
+    component.gameState = structuredClone(mockGameState);
     fixture.detectChanges();
   });
 

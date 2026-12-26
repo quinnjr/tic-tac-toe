@@ -1,6 +1,6 @@
 # 🎯 Tic-Tac-Toe AI Battle
 
-An advanced Tic-Tac-Toe game featuring sophisticated AI algorithms, real-time performance analysis, and a beautiful modern interface. Built with Angular 19 and Node.js, this project demonstrates the power of game theory algorithms including Minimax and Alpha-Beta pruning.
+An advanced Tic-Tac-Toe game featuring sophisticated AI algorithms, real-time performance analysis, and a beautiful modern interface. Built with Angular 22 and Node.js, this project demonstrates the power of game theory algorithms including Minimax and Alpha-Beta pruning.
 
 ## ✨ Features
 
@@ -47,7 +47,7 @@ chmod +x install.sh
 install.bat
 ```
 
-These scripts will automatically detect your system and install Node.js v20+ and npm.
+These scripts will automatically detect your system and install Node.js and npm.
 
 **Install pnpm (Recommended Package Manager):**
 ```bash
@@ -57,7 +57,7 @@ npm install -g pnpm
 > 🚀 **Why pnpm?** pnpm is faster, more disk-efficient, and creates a stricter, more reliable dependency resolution than npm. It creates hard links to shared dependencies, saving disk space and improving installation speed.
 
 ### Prerequisites
-- **Node.js** (v18 or higher) - *Use our install scripts above if needed*
+- **Node.js** (v24.15 or higher, or v22.22.3+) - *Use our install scripts above if needed*
 - **pnpm** (recommended) or **npm** (v8 or higher) - *pnpm is faster and more efficient*
 
 ### Installation
@@ -236,7 +236,7 @@ pnpm run test:coverage
 ## 📋 Requirements
 
 ### System Requirements
-- **Node.js**: v18.0.0 or higher
+- **Node.js**: v24.15.0 or higher (or v22.22.3+)
 - **pnpm**: latest version (recommended) or **npm**: v8.0.0 or higher
 - **Modern Browser**: Chrome, Firefox, Safari, or Edge (last 2 versions)
 
